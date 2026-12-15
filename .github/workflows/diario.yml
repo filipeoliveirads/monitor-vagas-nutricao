@@ -1,0 +1,40 @@
+name: Busca diária de vagas
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # todo dia às 10:00 UTC = 07:00 em Brasília
+  workflow_dispatch:         # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: busca-vagas
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Buscar vagas e gerar a página
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}   # opcional
+        run: python monitor.py
+
+      - name: Salvar resultado no repositório
+        run: |
+          git config user.name "monitor-vagas[bot]"
+          git config user.email "monitor-vagas@users.noreply.github.com"
+          git add dados docs
+          git diff --cached --quiet || git commit -m "Vagas de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git push

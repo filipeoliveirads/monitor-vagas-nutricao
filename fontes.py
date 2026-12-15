@@ -263,31 +263,44 @@ def google_jobs() -> list[dict]:
     chave = os.environ.get("SERPAPI_KEY")
     if not chave:
         raise LookupError("sem SERPAPI_KEY configurada (fonte opcional)")
-    vagas = []
-    for termo in ("nutricionista oncologia", "nutricionista"):
-        r = _get("https://serpapi.com/search.json", params={
-            "engine": "google_jobs", "q": termo, "hl": "pt", "gl": "br",
-            "location": "State of Rio de Janeiro, Brazil", "api_key": chave,
-        }).json()
-        if "error" in r and not r.get("jobs_results"):
-            # "Google hasn't returned any results" não é erro de verdade
-            if "any results" in r["error"]:
-                continue
-            raise RuntimeError(r["error"])
-        for j in r.get("jobs_results", []):
-            opcoes = j.get("apply_options") or []
-            url = opcoes[0]["link"] if opcoes else j.get("share_link", "")
-            ext = j.get("detected_extensions") or {}
-            vagas.append({
-                "id": f"google-{j.get('job_id', url)[:200]}",
-                "fonte": f"Google Jobs ({j.get('via', '').replace('via ', '')})".replace(" ()", ""),
-                "titulo": j.get("title", ""),
-                "empresa": j.get("company_name", ""),
-                "local": j.get("location", ""),
-                "url": url,
-                "publicada": ext.get("posted_at", ""),
-                "resumo": j.get("description", ""),
-            })
+    vagas, vistos = [], set()
+    # (termo, nº máximo de páginas de 10 vagas). Cada página gasta 1 busca da cota:
+    # 1 + 3 = até 4 buscas por dia, ~120 por mês (o plano gratuito tem 250).
+    for termo, paginas in (("nutricionista oncologia", 1), ("nutricionista", 3)):
+        token = None
+        for _ in range(paginas):
+            params = {"engine": "google_jobs", "q": termo, "hl": "pt", "gl": "br",
+                      "location": "State of Rio de Janeiro, Brazil", "api_key": chave}
+            if token:
+                params["next_page_token"] = token
+            r = _get("https://serpapi.com/search.json", params=params).json()
+            if "error" in r and not r.get("jobs_results"):
+                # "Google hasn't returned any results" não é erro de verdade
+                if "any results" in r["error"]:
+                    break
+                raise RuntimeError(r["error"])
+            for j in r.get("jobs_results", []):
+                vid = j.get("job_id", "")[:200]
+                if vid in vistos:
+                    continue
+                vistos.add(vid)
+                opcoes = j.get("apply_options") or []
+                url = opcoes[0]["link"] if opcoes else j.get("share_link", "")
+                ext = j.get("detected_extensions") or {}
+                via = j.get("via", "").replace("via ", "").strip()
+                vagas.append({
+                    "id": f"google-{vid or url}",
+                    "fonte": f"Google Jobs ({via})" if via else "Google Jobs",
+                    "titulo": j.get("title", ""),
+                    "empresa": j.get("company_name", ""),
+                    "local": j.get("location", ""),
+                    "url": url,
+                    "publicada": ext.get("posted_at", ""),
+                    "resumo": j.get("description", ""),
+                })
+            token = (r.get("serpapi_pagination") or {}).get("next_page_token")
+            if not token:
+                break
     return vagas
 
 

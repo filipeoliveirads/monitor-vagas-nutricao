@@ -38,6 +38,13 @@ TERMOS_ONCO = {
     "INCA": r"\binca\b|instituto nacional de cancer",
 }
 
+# Textos institucionais que citam oncologia em toda vaga da empresa, sem a vaga ser da área.
+# São removidos da descrição antes de procurar os termos (texto já sem acento e minúsculo).
+TEXTO_PADRAO = [
+    r"somos lideres em saude[^.]*\.",              # Rede D'Or: "...hospitais, clinicas oncologicas e servicos..."
+    r"hospitais, clinicas oncologicas e servicos",
+]
+
 # Segunda faixa de prioridade: vagas clínicas/hospitalares (procurado só no título e na empresa).
 TERMOS_CLINICA = (r"clinic|hospital|\buti\b|ambulator|enteral|parenteral|home ?care|renal|dialise|"
                   r"assistencial|pediatr|materno|maternidade|rede d.?or|\bd.?or\b|\bspdm\b|unimed|"
@@ -69,6 +76,8 @@ def termos_onco(v: dict) -> tuple[list[str], list[str]]:
     """Devolve (termos achados no título/empresa, termos achados só na descrição)."""
     topo = sem_acento(f"{v['titulo']} {v['empresa']}")
     desc = sem_acento(v.get("resumo", ""))
+    for rx in TEXTO_PADRAO:
+        desc = re.sub(rx, " ", desc)
     no_titulo, na_desc = [], []
     for nome, rx in TERMOS_ONCO.items():
         if re.search(rx, topo):
@@ -218,6 +227,11 @@ ABAS = [
 ]
 
 
+def base(fonte: str) -> str:
+    """"Google Jobs (Indeed)" -> "Google Jobs" (para o filtro de fontes)"""
+    return fonte.split(" (")[0]
+
+
 def br(iso: str) -> str:
     """2026-12-08 -> 08/12/2026"""
     return "/".join(reversed(iso.split("-"))) if iso else ""
@@ -245,7 +259,7 @@ def cartao(v: dict) -> str:
                      for f, u in v.get("outras", []))
     busca = e(sem_acento(" ".join([v["titulo"], v["empresa"], v["local"], v.get("resumo", "")] + fontes)))
     return (
-        f'<li class="vaga" data-busca="{busca}" data-fontes="{e("|".join(fontes))}" '
+        f'<li class="vaga" data-busca="{busca}" data-fontes="{e("|".join(fontes + [base(f) for f in fontes]))}" '
         f'data-nova="{int(v["nova"])}" data-regiao="{v["regiao"]}">'
         f'<div class="linha1"><a href="{e(v["url"])}" target="_blank" rel="noopener">{e(v["titulo"])}</a>'
         f'{"".join(selos)}</div>'
@@ -258,7 +272,7 @@ def cartao(v: dict) -> str:
 def render(vs: list[dict], status: list[dict], agora: datetime) -> str:
     e = html.escape
     por_aba = {k: [v for v in vs if v["aba"] == k] for k, _ in ABAS}
-    fontes = sorted({v["fonte"] for v in vs} | {f for v in vs for f, _ in v.get("outras", [])})
+    fontes = sorted({base(v["fonte"]) for v in vs} | {base(f) for v in vs for f, _ in v.get("outras", [])})
     opcoes = "".join(f'<option>{e(f)}</option>' for f in fontes)
     botoes = "".join(
         f'<button role="tab" id="tab-{k}" aria-controls="painel-{k}" data-aba="{k}">'

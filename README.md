@@ -29,6 +29,12 @@ Sites mudam de layout sem aviso. Quando uma fonte falha, a página mostra o erro
 
 O monitor procura estes termos no título, no nome da empresa e na descrição: oncologia, onco, câncer, quimioterapia, radioterapia, tumor, TMO, cuidados paliativos, Oncoclínicas e INCA. Se o termo aparece só na descrição (por exemplo, "pós em oncologia desejável"), a vaga ganha um selo mais claro. Para mudar a lista, edite `TERMOS_ONCO` em `monitor.py`.
 
+## Aviso por e-mail de vaga oncológica
+
+Quando aparece na aba oncológica uma vaga que ainda não foi avisada, o workflow abre uma **issue** no repositório e a atribui ao dono. O GitHub manda essa issue por e-mail para o endereço da conta. Cada vaga é avisada uma vez só: a lista das já avisadas fica em `dados/vagas.json`, no campo `avisadas`.
+
+Para conferir se o e-mail chega, rode o workflow manualmente marcando **"Mandar um aviso de teste"**. Se o e-mail não chegar, veja em github.com/settings/notifications se a opção de e-mail está ligada para Issues.
+
 ## Colocar no ar (uma vez só)
 
 1. Crie um repositório **público** no GitHub e envie esta pasta para ele. O GitHub Pages gratuito exige repositório público. O repositório guarda só as vagas, nenhum dado pessoal.

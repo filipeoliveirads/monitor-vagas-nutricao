@@ -4,9 +4,15 @@ on:
   schedule:
     - cron: "0 10 * * *"   # todo dia às 10:00 UTC = 07:00 em Brasília
   workflow_dispatch:         # botão "Run workflow" para rodar na hora
+    inputs:
+      teste_aviso:
+        description: "Mandar um aviso de teste (para conferir se o e-mail chega)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write              # o aviso de vaga oncológica é uma issue; o GitHub manda por e-mail
 
 concurrency:
   group: busca-vagas
@@ -29,6 +35,7 @@ jobs:
       - name: Buscar vagas e gerar a página
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}   # opcional
+          TESTE_AVISO: ${{ inputs.teste_aviso }}
         run: python monitor.py
 
       - name: Salvar resultado no repositório
@@ -38,3 +45,12 @@ jobs:
           git add dados docs
           git diff --cached --quiet || git commit -m "Vagas de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
           git push
+
+      - name: Avisar vaga oncológica nova (issue → e-mail)
+        if: hashFiles('aviso.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="$(head -n 1 aviso.md)"
+          tail -n +3 aviso.md > corpo.md
+          gh issue create --title "$titulo" --body-file corpo.md --assignee "${{ github.repository_owner }}"

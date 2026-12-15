@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -19,6 +20,8 @@ from fontes import FONTES
 RAIZ = Path(__file__).resolve().parent
 ARQ_DADOS = RAIZ / "dados" / "vagas.json"
 ARQ_PAGINA = RAIZ / "docs" / "index.html"
+ARQ_AVISO = RAIZ / "aviso.md"  # lido pelo workflow para abrir uma issue (o GitHub avisa por e-mail)
+URL_PAGINA = "https://filipeoliveirads.github.io/monitor-vagas-nutricao/"
 
 FUSO = timezone(timedelta(hours=-3))  # horário de Brasília
 DIAS_NOVA = 2        # selo "nova" para vagas vistas pela primeira vez há até N dias
@@ -167,7 +170,7 @@ def ativas(banco: dict, agora: datetime) -> list[dict]:
             chave = re.sub(r"[^a-z0-9]", "", sem_acento(v["titulo"])) + "|" + emp[:12]
         g = grupos.get(chave)
         if g is None:
-            g = dict(v, outras=[])
+            g = dict(v, outras=[], chave=chave)
             grupos[chave] = g
         elif v["fonte"] != g["fonte"] and all(v["fonte"] != o[0] for o in g["outras"]):
             g["outras"].append((v["fonte"], v["url"]))
@@ -416,13 +419,51 @@ filtra();
 """
 
 
+def preparar_aviso(vs: list[dict], banco: dict, teste: bool = False) -> int:
+    """Escreve aviso.md com as vagas oncológicas ainda não avisadas e as marca como
+    avisadas. O workflow transforma o arquivo numa issue, e o GitHub manda o e-mail.
+    Devolve quantas vagas entraram no aviso."""
+    avisadas = set(banco.get("avisadas", []))
+    novas = [v for v in vs if v["aba"] == "onco" and v["chave"] not in avisadas]
+    if teste and not novas:
+        novas = [dict(v, onco_titulo=["TESTE"], onco_desc=[]) for v in vs if v["aba"] == "clinica"][:1]
+    if ARQ_AVISO.exists():
+        ARQ_AVISO.unlink()
+    if not novas:
+        return 0
+    e = lambda x: x.replace("|", "/").replace("[", "(").replace("]", ")")
+    n = len(novas)
+    titulo = (("[TESTE] " if teste else "")
+              + (f"Nova vaga de nutricionista oncológica: {novas[0]['titulo']}" if n == 1
+                 else f"{n} novas vagas de nutricionista oncológica no RJ"))
+    linhas = [titulo, ""]
+    if teste:
+        linhas += ["**Este é um aviso de teste.** A vaga abaixo não é de oncologia; ela foi usada só "
+                   "para conferir se o e-mail chega. Pode fechar esta issue.", ""]
+    for v in novas:
+        onde = " · ".join(x for x in (v["empresa"], v["local"]) if x)
+        termos = v["onco_titulo"] or [f"descrição cita {t}" for t in v["onco_desc"]]
+        pub = f" · publicada em {br(v['data_pub'])}" if v.get("data_pub") else ""
+        linhas += [f"### [{e(v['titulo'])}]({v['url']})",
+                   f"{e(onde)}  ",
+                   f"{v['fonte']}{pub} · termos: {', '.join(termos)}", ""]
+    linhas += [f"Todas as vagas: {URL_PAGINA}#onco"]
+    ARQ_AVISO.write_text("\n".join(linhas), encoding="utf-8")
+    if not teste:
+        banco["avisadas"] = sorted(avisadas | {v["chave"] for v in novas})
+    return n
+
+
 def main() -> None:
     agora = datetime.now(FUSO)
     banco = carregar()
     status = coletar(banco, agora)
+    vs = ativas(banco, agora)
+    n_aviso = preparar_aviso(vs, banco, teste=os.environ.get("TESTE_AVISO") == "true")
+    if n_aviso:
+        print(f"Aviso preparado: {n_aviso} vaga(s) -> {ARQ_AVISO}")
     ARQ_DADOS.parent.mkdir(parents=True, exist_ok=True)
     ARQ_DADOS.write_text(json.dumps(banco, ensure_ascii=False, indent=1), encoding="utf-8")
-    vs = ativas(banco, agora)
     ARQ_PAGINA.parent.mkdir(parents=True, exist_ok=True)
     ARQ_PAGINA.write_text(render(vs, status, agora), encoding="utf-8")
     resumo = ", ".join(f"{nome}: {sum(v['aba'] == k for v in vs)}" for k, nome in ABAS)

@@ -2,7 +2,8 @@ name: Busca diária de vagas
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # todo dia às 10:00 UTC = 07:00 em Brasília
+    - cron: "7 10 * * *"    # 07:07 em Brasília
+    - cron: "47 18 * * *"   # 15:47, reserva: o GitHub às vezes pula horários agendados
   workflow_dispatch:         # botão "Run workflow" para rodar na hora
     inputs:
       teste_aviso:

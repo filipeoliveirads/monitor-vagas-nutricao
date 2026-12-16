@@ -126,7 +126,15 @@ def carregar() -> dict:
 def coletar(banco: dict, agora: datetime) -> list[dict]:
     hoje = agora.date().isoformat()
     status = []
+    ja_hoje = {s["fonte"] for e in banco.get("execucoes", []) if e["quando"][:10] == hoje
+               for s in e["fontes"] if s["ok"]}
     for nome, func in FONTES.items():
+        if "SerpAPI" in nome and nome in ja_hoje:
+            # o workflow roda 2x por dia; a SerpAPI grátis tem 250 buscas/mês, então
+            # consulta só 1x por dia (as vagas da 1ª consulta de hoje seguem ativas)
+            status.append({"fonte": nome, "ok": None, "qtd": 0, "msg": "já consultada hoje"})
+            print(f"[pula] {nome}: já consultada hoje")
+            continue
         try:
             achadas = [v for v in func() if relevante(v)]
             for v in achadas:
@@ -293,7 +301,7 @@ def render(vs: list[dict], status: list[dict], agora: datetime) -> str:
     linhas_status = "".join(
         f'<tr><td>{e(s["fonte"])}</td>'
         f'<td class="{"ok" if s["ok"] else ("pula" if s["ok"] is None else "erro")}">'
-        f'{"ok" if s["ok"] else ("não configurada" if s["ok"] is None else "falhou")}</td>'
+        f'{"ok" if s["ok"] else (("pulada" if "hoje" in s["msg"] else "não configurada") if s["ok"] is None else "falhou")}</td>'
         f'<td>{s["qtd"] if s["ok"] else ""}</td><td class="fraco">{e(s["msg"])}</td></tr>'
         for s in status
     )

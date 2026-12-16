@@ -1,6 +1,7 @@
 # Monitor de vagas de nutricionista no RJ (foco em oncologia)
 
-Todo dia às 7h (horário de Brasília), o GitHub Actions faz quatro coisas:
+Todo dia às 07:07 (horário de Brasília), o GitHub Actions faz quatro coisas. Às 15:47 roda de novo,
+como reserva, porque o GitHub às vezes atrasa ou pula horários agendados:
 
 1. Busca vagas de nutricionista no estado do RJ em várias fontes.
 2. Separa as vagas em quatro abas: **Nutricionista oncológica**, **Nutricionista clínica**, **Nutricionista geral** e **Concursos**.
@@ -48,7 +49,8 @@ Para conferir se o e-mail chega, rode o workflow manualmente marcando **"Mandar 
 2. No repositório, vá em **Settings → Secrets and variables → Actions → New repository secret**.
 3. Crie um secret com o nome `SERPAPI_KEY` e cole a chave como valor.
 
-Cada execução faz 2 buscas, cerca de 60 por mês. Confira se isso cabe no limite do plano gratuito.
+O Google Jobs é consultado no máximo uma vez por dia, mesmo que o workflow rode duas vezes. São até
+4 buscas por dia, cerca de 120 por mês. O plano gratuito tem 250.
 
 ## Rodar no computador
 

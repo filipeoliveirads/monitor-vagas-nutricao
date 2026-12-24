@@ -860,7 +860,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-11-26",
    "data": "2026-11-26"
   },
@@ -876,7 +876,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-11-30",
    "data": "2026-11-30"
   },
@@ -892,7 +892,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-07",
    "data": "2026-12-07"
   },
@@ -908,7 +908,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-08",
    "data": "2026-12-08"
   },
@@ -924,7 +924,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-01",
    "data": "2026-12-01"
   },
@@ -940,7 +940,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-01",
    "data": "2026-12-01"
   },
@@ -956,7 +956,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-04",
    "data": "2026-12-04"
   },
@@ -972,7 +972,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-09-26",
    "data": "2026-09-26"
   },
@@ -1020,7 +1020,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-09",
    "data": "2026-12-09"
   },
@@ -1036,7 +1036,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-11-26",
    "data": "2026-11-26"
   },
@@ -1052,7 +1052,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-15",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-03",
    "data": "2026-12-03"
   },
@@ -2556,7 +2556,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-21",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-18",
    "data": "2026-12-18"
   },
@@ -2876,7 +2876,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-22",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-10",
    "data": "2026-12-10"
   },
@@ -3052,7 +3052,7 @@
    "onco_titulo": [],
    "onco_desc": [],
    "primeira_vez": "2026-12-23",
-   "ultima_vez": "2026-12-23",
+   "ultima_vez": "2026-12-24",
    "data_pub": "2026-12-23",
    "data": "2026-12-23"
   },
@@ -3215,9 +3215,72 @@
    "ultima_vez": "2026-12-24",
    "data_pub": "",
    "data": "2026-12-24"
+  },
+  "linkedin-4506119760": {
+   "id": "linkedin-4506119760",
+   "fonte": "LinkedIn",
+   "titulo": "Nutricionista",
+   "empresa": "Jobbol",
+   "local": "Rio de Janeiro, RJ",
+   "url": "https://br.linkedin.com/jobs/view/nutricionista-at-jobbol-4506119760",
+   "publicada": "2026-12-24",
+   "resumo": "",
+   "onco_titulo": [],
+   "onco_desc": [],
+   "primeira_vez": "2026-12-24",
+   "ultima_vez": "2026-12-24",
+   "data_pub": "2026-12-24",
+   "data": "2026-12-24"
   }
  },
  "execucoes": [
+  {
+   "quando": "2026-12-24T20:17-03:00",
+   "fontes": [
+    {
+     "fonte": "Gupy",
+     "ok": true,
+     "qtd": 19,
+     "msg": ""
+    },
+    {
+     "fonte": "Vagas.com",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "Catho",
+     "ok": true,
+     "qtd": 22,
+     "msg": ""
+    },
+    {
+     "fonte": "InfoJobs",
+     "ok": true,
+     "qtd": 11,
+     "msg": ""
+    },
+    {
+     "fonte": "PCI Concursos",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "LinkedIn",
+     "ok": true,
+     "qtd": 15,
+     "msg": ""
+    },
+    {
+     "fonte": "Google Jobs (SerpAPI)",
+     "ok": null,
+     "qtd": 0,
+     "msg": "já consultada hoje"
+    }
+   ]
+  },
   {
    "quando": "2026-12-24T14:13-03:00",
    "fontes": [

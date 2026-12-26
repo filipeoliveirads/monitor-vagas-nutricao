@@ -3493,6 +3493,53 @@
  },
  "execucoes": [
   {
+   "quando": "2026-12-26T19:28-03:00",
+   "fontes": [
+    {
+     "fonte": "Gupy",
+     "ok": true,
+     "qtd": 19,
+     "msg": ""
+    },
+    {
+     "fonte": "Vagas.com",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "Catho",
+     "ok": true,
+     "qtd": 21,
+     "msg": ""
+    },
+    {
+     "fonte": "InfoJobs",
+     "ok": true,
+     "qtd": 11,
+     "msg": ""
+    },
+    {
+     "fonte": "PCI Concursos",
+     "ok": true,
+     "qtd": 5,
+     "msg": ""
+    },
+    {
+     "fonte": "LinkedIn",
+     "ok": false,
+     "qtd": 0,
+     "msg": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=nutricionista&location=Rio%20de%20Janeiro%2C%20Brasil&start=0"
+    },
+    {
+     "fonte": "Google Jobs (SerpAPI)",
+     "ok": null,
+     "qtd": 0,
+     "msg": "já consultada hoje"
+    }
+   ]
+  },
+  {
    "quando": "2026-12-26T13:17-03:00",
    "fontes": [
     {

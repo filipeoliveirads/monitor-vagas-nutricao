@@ -3813,9 +3813,72 @@
    "ultima_vez": "2026-12-29",
    "data_pub": "2026-12-13",
    "data": "2026-12-13"
+  },
+  "gupy-13084543": {
+   "id": "gupy-13084543",
+   "fonte": "Gupy",
+   "titulo": "Nutricionista - Extra Petrópolis Quitandinha (591492)",
+   "empresa": "GPA",
+   "local": "Petrópolis, Rio de Janeiro",
+   "url": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwODQ1NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "publicada": "2026-12-29",
+   "resumo": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Responsabilidades e atribuiçõesPlanejar cardápios, selecionar gêneros perecíveis, não perecíveis, equipamentos e utensílios.Supervisionar ou realizar compras, recepção de insumos e controle de estoque.Transmitir instruções à equipe, supervisionar pessoal operacional quanto ao preparo e distribuição das ref",
+   "onco_titulo": [],
+   "onco_desc": [],
+   "primeira_vez": "2026-12-29",
+   "ultima_vez": "2026-12-29",
+   "data_pub": "2026-12-29",
+   "data": "2026-12-29"
   }
  },
  "execucoes": [
+  {
+   "quando": "2026-12-29T20:57-03:00",
+   "fontes": [
+    {
+     "fonte": "Gupy",
+     "ok": true,
+     "qtd": 20,
+     "msg": ""
+    },
+    {
+     "fonte": "Vagas.com",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "Catho",
+     "ok": true,
+     "qtd": 20,
+     "msg": ""
+    },
+    {
+     "fonte": "InfoJobs",
+     "ok": true,
+     "qtd": 11,
+     "msg": ""
+    },
+    {
+     "fonte": "PCI Concursos",
+     "ok": true,
+     "qtd": 5,
+     "msg": ""
+    },
+    {
+     "fonte": "LinkedIn",
+     "ok": false,
+     "qtd": 0,
+     "msg": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=nutricionista&location=Rio%20de%20Janeiro%2C%20Brasil&start=0"
+    },
+    {
+     "fonte": "Google Jobs (SerpAPI)",
+     "ok": null,
+     "qtd": 0,
+     "msg": "já consultada hoje"
+    }
+   ]
+  },
   {
    "quando": "2026-12-29T14:55-03:00",
    "fontes": [

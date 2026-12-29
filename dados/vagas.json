@@ -3721,6 +3721,53 @@
  },
  "execucoes": [
   {
+   "quando": "2026-12-28T23:06-03:00",
+   "fontes": [
+    {
+     "fonte": "Gupy",
+     "ok": true,
+     "qtd": 19,
+     "msg": ""
+    },
+    {
+     "fonte": "Vagas.com",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "Catho",
+     "ok": true,
+     "qtd": 20,
+     "msg": ""
+    },
+    {
+     "fonte": "InfoJobs",
+     "ok": true,
+     "qtd": 11,
+     "msg": ""
+    },
+    {
+     "fonte": "PCI Concursos",
+     "ok": true,
+     "qtd": 5,
+     "msg": ""
+    },
+    {
+     "fonte": "LinkedIn",
+     "ok": true,
+     "qtd": 16,
+     "msg": ""
+    },
+    {
+     "fonte": "Google Jobs (SerpAPI)",
+     "ok": null,
+     "qtd": 0,
+     "msg": "já consultada hoje"
+    }
+   ]
+  },
+  {
    "quando": "2026-12-28T17:47-03:00",
    "fontes": [
     {

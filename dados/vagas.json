@@ -3973,9 +3973,72 @@
    "ultima_vez": "2026-12-30",
    "data_pub": "2026-12-28",
    "data": "2026-12-28"
+  },
+  "gupy-13089053": {
+   "id": "gupy-13089053",
+   "fonte": "Gupy",
+   "titulo": "PROFESSOR(A) DE NUTRIÇÃO – EAD SEMIPRESENCIAL - ITAPERUNA/RJ",
+   "empresa": "UNIG Carreiras",
+   "local": "Itaperuna, Rio de Janeiro",
+   "url": "https://vemserunig.gupy.io/job/eyJqb2JJZCI6MTMwODkwNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "publicada": "2026-12-30",
+   "resumo": "Estamos em busca de um(a) Docente de Nutrição para integrar seu corpo docente na unidade da UNIG Itaperuna.Procuramos um(a) profissional comprometido(a) com a educação, com conhecimento técnico e científico na área de Nutrição e interesse em contribuir para a formação acadêmica e profissional dos estudantes, promovendo a integração entre conhecimentos teóricos e experiências práticas. Responsabilidades e atribuiçõesMinistrar aulas presenciais no campus de Itaperuna;Desenvolver atividades teóricas e práticas relacionadas aos componentes curriculares;Planejar aulas e elaborar materiais didáticos",
+   "onco_titulo": [],
+   "onco_desc": [],
+   "primeira_vez": "2026-12-30",
+   "ultima_vez": "2026-12-30",
+   "data_pub": "2026-12-30",
+   "data": "2026-12-30"
   }
  },
  "execucoes": [
+  {
+   "quando": "2026-12-30T21:08-03:00",
+   "fontes": [
+    {
+     "fonte": "Gupy",
+     "ok": true,
+     "qtd": 20,
+     "msg": ""
+    },
+    {
+     "fonte": "Vagas.com",
+     "ok": true,
+     "qtd": 2,
+     "msg": ""
+    },
+    {
+     "fonte": "Catho",
+     "ok": true,
+     "qtd": 19,
+     "msg": ""
+    },
+    {
+     "fonte": "InfoJobs",
+     "ok": true,
+     "qtd": 10,
+     "msg": ""
+    },
+    {
+     "fonte": "PCI Concursos",
+     "ok": true,
+     "qtd": 5,
+     "msg": ""
+    },
+    {
+     "fonte": "LinkedIn",
+     "ok": false,
+     "qtd": 0,
+     "msg": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=nutricionista&location=Rio%20de%20Janeiro%2C%20Brasil&start=0"
+    },
+    {
+     "fonte": "Google Jobs (SerpAPI)",
+     "ok": null,
+     "qtd": 0,
+     "msg": "já consultada hoje"
+    }
+   ]
+  },
   {
    "quando": "2026-12-30T14:38-03:00",
    "fontes": [
